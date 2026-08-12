@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parade T-Shirt Order Form</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     ORGANIZER SETTINGS — edit these four lines for your group
+     ============================================================ */
+  /* (also set in the <script> block below, look for "SETTINGS") */
+
+  :root{
+    --ink:#1B1330;
+    --ink-soft:#2A1F45;
+    --paper:#FBF6EC;
+    --paper-dim:#F1E9D8;
+    --magenta:#E63E7D;
+    --magenta-dark:#B72860;
+    --gold:#F5B942;
+    --gold-dark:#C4890F;
+    --teal:#2BB6A3;
+    --teal-dark:#1C8577;
+    --line:rgba(27,19,48,0.14);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:640px;
+    margin:0 auto;
+    padding:0 20px 80px;
+  }
+  header.hero{
+    background:var(--ink);
+    color:var(--paper);
+    padding:48px 20px 36px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  header.hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(230,62,125,0.35), transparent 40%),
+      radial-gradient(circle at 85% 75%, rgba(43,182,163,0.30), transparent 45%);
+  }
+  .hero-inner{position:relative;}
+  .eyebrow{
+    font-size:13px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:600;
+    margin:0 0 10px;
+  }
+  h1.title{
+    font-family:'Anton',sans-serif;
+    font-weight:400;
+    font-size:44px;
+    line-height:0.98;
+    letter-spacing:0.01em;
+    margin:0 0 14px;
+    text-transform:uppercase;
+  }
+  .subtitle{
+    font-size:15px;
+    color:rgba(251,246,236,0.75);
+    max-width:420px;
+    margin:0 auto;
+    line-height:1.5;
+  }
+
+  /* the beat-pattern divider: a repeating samba rhythm rendered as notes */
+  .beat{
+    display:flex;
+    justify-content:center;
+    gap:7px;
+    margin:26px 0 2px;
+    position:relative;
+  }
+  .beat span{
+    width:9px;height:9px;border-radius:50%;
+    background:var(--gold);
+    opacity:0.9;
+  }
+  .beat span:nth-child(4n){
+    width:13px;height:13px;
+    background:var(--magenta);
+    margin-top:-2px;
+  }
+
+  main{padding-top:32px;}
+
+  .section{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:22px 22px 24px;
+    margin-bottom:16px;
+  }
+  .section h2{
+    font-family:'Anton',sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    font-size:15px;
+    margin:0 0 16px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .section h2 .num{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:22px;height:22px;
+    border-radius:50%;
+    background:var(--ink);
+    color:var(--gold);
+    font-family:'Inter',sans-serif;
+    font-size:12px;
+    font-weight:700;
+  }
+
+  label{
+    display:block;
+    font-size:13px;
+    font-weight:600;
+    margin:14px 0 6px;
+    color:var(--ink);
+  }
+  label:first-of-type{margin-top:0;}
+  input[type=text], input[type=email], select{
+    width:100%;
+    padding:11px 12px;
+    border:1.5px solid var(--line);
+    border-radius:9px;
+    font-size:15px;
+    font-family:'Inter',sans-serif;
+    background:#fff;
+    color:var(--ink);
+  }
+  input:focus, select:focus{
+    outline:none;
+    border-color:var(--magenta);
+  }
+
+  .role-pills{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .role-pill{
+    flex:1;
+    min-width:100px;
+  }
+  .role-pill input{position:absolute; opacity:0; pointer-events:none;}
+  .role-pill label{
+    margin:0;
+    display:block;
+    text-align:center;
+    padding:12px 8px;
+    border:1.5px solid var(--line);
+    border-radius:9px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    background:#fff;
+    transition:border-color .12s, background .12s, color .12s;
+  }
+  .role-pill input:checked + label{
+    border-color:var(--magenta);
+    background:var(--magenta);
+    color:#fff;
+  }
+
+  .shirt-row{
+    display:grid;
+    grid-template-columns:1fr 84px 32px;
+    gap:8px;
+    align-items:end;
+    margin-bottom:10px;
+  }
+  .shirt-row label{margin:0 0 6px;}
+  .remove-btn{
+    height:44px;
+    border:1.5px solid var(--line);
+    border-radius:9px;
+    background:#fff;
+    color:var(--ink-soft);
+    font-size:16px;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .remove-btn:hover{border-color:var(--magenta); color:var(--magenta);}
+
+  .add-shirt-btn{
+    width:100%;
+    padding:12px;
+    border:1.5px dashed var(--line);
+    border-radius:9px;
+    background:transparent;
+    color:var(--ink-soft);
+    font-weight:600;
+    font-size:14px;
+    cursor:pointer;
+    margin-top:4px;
+  }
+  .add-shirt-btn:hover{border-color:var(--teal); color:var(--teal-dark);}
+
+  .total-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-top:18px;
+    padding-top:16px;
+    border-top:1px solid var(--line);
+  }
+  .total-row .label{font-size:14px; font-weight:600; color:var(--ink-soft);}
+  .total-row .amount{font-family:'Anton',sans-serif; font-size:30px;}
+
+  .submit-btn{
+    width:100%;
+    padding:16px;
+    margin-top:18px;
+    border:none;
+    border-radius:11px;
+    background:var(--magenta);
+    color:#fff;
+    font-family:'Anton',sans-serif;
+    font-size:17px;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+    cursor:pointer;
+  }
+  .submit-btn:hover{background:var(--magenta-dark);}
+  .submit-btn:disabled{background:#ccc; cursor:not-allowed;}
+
+  .error-text{
+    color:var(--magenta-dark);
+    font-size:13px;
+    margin-top:6px;
+    display:none;
+  }
+  .error-text.show{display:block;}
+
+  /* confirmation view */
+  .confirm{display:none;}
+  .confirm.show{display:block;}
+  .confirm .checkmark{
+    width:56px;height:56px;
+    border-radius:50%;
+    background:var(--teal);
+    color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:28px;
+    margin:0 auto 14px;
+  }
+  .confirm h2{
+    text-align:center;
+    font-family:'Anton',sans-serif;
+    text-transform:uppercase;
+    font-size:24px;
+    margin:0 0 6px;
+  }
+  .confirm p.sub{
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:14px;
+    margin:0 0 22px;
+  }
+  .order-summary{
+    background:var(--paper-dim);
+    border-radius:11px;
+    padding:16px 18px;
+    font-size:14px;
+    line-height:1.7;
+    margin-bottom:20px;
+  }
+  .order-summary .row{
+    display:flex;
+    justify-content:space-between;
+    border-bottom:1px solid var(--line);
+    padding:4px 0;
+  }
+  .order-summary .row:last-child{border-bottom:none;}
+  .pay-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    width:100%;
+    padding:15px;
+    border-radius:11px;
+    text-decoration:none;
+    font-weight:700;
+    font-size:15px;
+    font-family:'Inter',sans-serif;
+    cursor:pointer;
+    margin-bottom:10px;
+    border:1.5px solid transparent;
+  }
+  .pay-venmo{background:#3D95CE; color:#fff;}
+  .pay-venmo:hover{background:#3182b8;}
+  .pay-paypal{background:#FFC439; color:#1B1330;}
+  .pay-paypal:hover{background:#f0b52e;}
+  .pay-note{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    text-align:center;
+    margin:14px 0 0;
+    line-height:1.5;
+  }
+  .new-order-link{
+    display:block;
+    text-align:center;
+    margin-top:18px;
+    font-size:13px;
+    color:var(--ink-soft);
+    text-decoration:underline;
+    cursor:pointer;
+    background:none;
+    border:none;
+    width:100%;
+  }
+
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow" id="group-eyebrow">2026 parade lineup</p>
+    <h1 class="title" id="group-title">Bloco Fogo Tee Order</h1>
+    <p class="subtitle">Get your shirt for the parade. Bateria, volunteers, and friends of the group all order here.</p>
+    <div class="beat" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <main>
+
+    <form id="order-form">
+      <div class="section">
+        <h2><span class="num">1</span>Your info</h2>
+        <label for="f-name">Full name</label>
+        <input type="text" id="f-name" placeholder="Jamie Rivera" required>
+        <div class="error-text" id="err-name">Enter your name.</div>
+
+        <label for="f-email">Email</label>
+        <input type="email" id="f-email" placeholder="jamie@email.com" required>
+        <div class="error-text" id="err-email">Enter a valid email.</div>
+
+        <label>You're joining as</label>
+        <div class="role-pills">
+          <div class="role-pill">
+            <input type="radio" name="role" id="role-bateria" value="Bateria">
+            <label for="role-bateria">Bateria</label>
+          </div>
+          <div class="role-pill">
+            <input type="radio" name="role" id="role-volunteer" value="Volunteer">
+            <label for="role-volunteer">Volunteer</label>
+          </div>
+          <div class="role-pill">
+            <input type="radio" name="role" id="role-other" value="Other">
+            <label for="role-other">Other</label>
+          </div>
+        </div>
+        <div class="error-text" id="err-role">Pick one.</div>
+      </div>
+
+      <div class="section">
+        <h2><span class="num">2</span>T-shirts</h2>
+        <div id="shirt-rows"></div>
+        <button type="button" class="add-shirt-btn" id="add-shirt">+ Add another shirt</button>
+
+        <div class="total-row">
+          <span class="label" id="shirt-count-label">2 shirts</span>
+          <span class="amount" id="total-amount">$40</span>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submit-btn">Reserve my shirts</button>
+    </form>
+
+    <div class="confirm" id="confirm-view">
+      <div class="checkmark"><i>&#10003;</i></div>
+      <h2>You're on the list</h2>
+      <p class="sub">Now send payment so your order's locked in.</p>
+
+      <div class="order-summary" id="confirm-summary"></div>
+
+      <a href="#" target="_blank" class="pay-btn pay-venmo" id="venmo-link">Pay with Venmo</a>
+      <a href="#" target="_blank" class="pay-btn pay-paypal" id="paypal-link">Pay with PayPal</a>
+      <p class="pay-note" id="paypal-copy-note"></p>
+
+      <p class="pay-note">Payment goes straight to the group's Venmo or PayPal — this form doesn't process payments itself. Include your name in the note if it isn't filled in already.</p>
+
+      <button class="new-order-link" id="new-order-btn">Submit another order</button>
+    </div>
+
+  </main>
+</div>
+
+<script>
+/* ============================================================
+   SETTINGS — edit these for your group, then re-save the file
+   ============================================================ */
+const SETTINGS = {
+  groupName: "Vavá",
+  eyebrow: "2026 Fiesta DC",
+  pricePerShirt: 15,          // dollars, per shirt
+  venmoUsername: "VavaSamba",     // no @ symbol
+  paypalPaymentLink: "https://www.paypal.com/ncp/payment/VCXNKKEX78AVY",  // buyer enters amount manually
+  formspreeEndpoint: "https://formspree.io/f/xyegwaqr",  // from your Formspree dashboard
+};
+
+document.getElementById('group-title').textContent = SETTINGS.groupName + " T-shirt Order";
+document.getElementById('group-eyebrow').textContent = SETTINGS.eyebrow;
+
+const SIZES = ["S","M","L","XL","2XL","3XL"];
+
+const rowsContainer = document.getElementById('shirt-rows');
+let rowId = 0;
+
+function addShirtRow(size, qty){
+  rowId++;
+  const id = rowId;
+  const row = document.createElement('div');
+  row.className = 'shirt-row';
+  row.dataset.rowId = id;
+  row.innerHTML = `
+    <div>
+      <label>Size</label>
+      <select class="row-size">
+        ${SIZES.map(s => `<option value="${s}"${s===size?' selected':''}>${s}</option>`).join('')}
+      </select>
+    </div>
+    <div>
+      <label>Qty</label>
+      <input type="text" inputmode="numeric" class="row-qty" value="${qty||1}">
+    </div>
+    <button type="button" class="remove-btn" aria-label="Remove this shirt">&times;</button>
+  `;
+  row.querySelector('.remove-btn').addEventListener('click', () => {
+    if(rowsContainer.children.length > 1){
+      row.remove();
+      updateTotal();
+    }
+  });
+  row.querySelector('.row-qty').addEventListener('input', (e) => {
+    e.target.value = e.target.value.replace(/[^0-9]/g,'');
+    updateTotal();
+  });
+  row.querySelector('.row-size').addEventListener('change', updateTotal);
+  rowsContainer.appendChild(row);
+}
+
+function updateTotal(){
+  const rows = [...rowsContainer.querySelectorAll('.shirt-row')];
+  let totalQty = 0;
+  rows.forEach(r => {
+    const qty = parseInt(r.querySelector('.row-qty').value || '0', 10);
+    totalQty += qty;
+  });
+  const totalAmount = totalQty * SETTINGS.pricePerShirt;
+  document.getElementById('shirt-count-label').textContent =
+    totalQty === 1 ? '1 shirt' : `${totalQty} shirts`;
+  document.getElementById('total-amount').textContent = `$${totalAmount}`;
+}
+
+addShirtRow(SIZES[1], 1);
+document.getElementById('add-shirt').addEventListener('click', () => {
+  addShirtRow(SIZES[1], 1);
+  updateTotal();
+});
+updateTotal();
+
+function getShirtLines(){
+  const rows = [...rowsContainer.querySelectorAll('.shirt-row')];
+  return rows
+    .map(r => ({
+      size: r.querySelector('.row-size').value,
+      qty: parseInt(r.querySelector('.row-qty').value || '0', 10)
+    }))
+    .filter(l => l.qty > 0);
+}
+
+document.getElementById('order-form').addEventListener('submit', async function(e){
+  e.preventDefault();
+
+  const name = document.getElementById('f-name').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const role = document.querySelector('input[name=role]:checked');
+  const lines = getShirtLines();
+
+  let valid = true;
+  document.getElementById('err-name').classList.toggle('show', !name);
+  if(!name) valid = false;
+
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  document.getElementById('err-email').classList.toggle('show', !emailOk);
+  if(!emailOk) valid = false;
+
+  document.getElementById('err-role').classList.toggle('show', !role);
+  if(!role) valid = false;
+
+  if(!valid || lines.length === 0) return;
+
+  const totalQty = lines.reduce((s,l) => s + l.qty, 0);
+  const totalAmount = totalQty * SETTINGS.pricePerShirt;
+
+  const order = {
+    name, email,
+    role: role.value,
+    lines,
+    totalQty, totalAmount,
+    submittedAt: new Date().toISOString()
+  };
+
+  const submitBtn = document.getElementById('submit-btn');
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Saving...';
+
+  try{
+    await fetch(SETTINGS.formspreeEndpoint, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: order.name,
+        email: order.email,
+        role: order.role,
+        shirts: order.lines.map(l => `${l.size} x${l.qty}`).join(', '),
+        total: `$${order.totalAmount}`,
+        submittedAt: order.submittedAt
+      })
+    });
+  }catch(err){
+    console.error('Submission error', err);
+  }
+
+  submitBtn.disabled = false;
+  submitBtn.textContent = 'Reserve my shirts';
+  showConfirmation(order);
+});
+
+function showConfirmation(order){
+  document.getElementById('order-form').style.display = 'none';
+  const summary = document.getElementById('confirm-summary');
+  summary.innerHTML = `
+    <div class="row"><span>Name</span><span>${escapeHtml(order.name)}</span></div>
+    <div class="row"><span>Role</span><span>${escapeHtml(order.role)}</span></div>
+    ${order.lines.map(l => `<div class="row"><span>${escapeHtml(l.size)}</span><span>x${l.qty}</span></div>`).join('')}
+    <div class="row"><span><strong>Total</strong></span><span><strong>$${order.totalAmount}</strong></span></div>
+  `;
+
+  const note = encodeURIComponent(`${SETTINGS.groupName} tee - ${order.name}`);
+  const venmoUrl = `https://venmo.com/${encodeURIComponent(SETTINGS.venmoUsername)}?txn=pay&amount=${order.totalAmount}&note=${note}`;
+
+  document.getElementById('venmo-link').href = venmoUrl;
+
+  const paypalBtn = document.getElementById('paypal-link');
+  paypalBtn.href = SETTINGS.paypalPaymentLink;
+
+  document.getElementById('paypal-copy-note').textContent =
+    `Venmo fills in $${order.totalAmount} for you. PayPal asks you to type the amount yourself — enter $${order.totalAmount}.`;
+
+  document.getElementById('confirm-view').classList.add('show');
+}
+
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+document.getElementById('new-order-btn').addEventListener('click', () => {
+  document.getElementById('confirm-view').classList.remove('show');
+  document.getElementById('order-form').reset();
+  document.getElementById('order-form').style.display = 'block';
+  rowsContainer.innerHTML = '';
+  addShirtRow(SIZES[1], 1);
+  updateTotal();
+  document.querySelectorAll('.error-text').forEach(e => e.classList.remove('show'));
+});
+
+</script>
+
+</body>
+</html>
